@@ -86,12 +86,12 @@ resource "aws_iam_openid_connect_provider" "github" {
 data "aws_iam_policy_document" "github_trust" {
   for_each = {
     terraform = [
-      "repo:${local.repo}:ref:refs/heads/main",
-      "repo:${local.repo}:environment:infrastructure",
+      "repo:${var.github_owner}@186447971/${var.github_repo}@1475512452:ref:refs/heads/main",
+      "repo:${var.github_owner}@186447971/${var.github_repo}@1475512452:environment:infrastructure",
     ]
     deploy = [
-      "repo:${local.repo}:ref:refs/heads/main",
-      "repo:${local.repo}:environment:production",
+      "repo:${var.github_owner}@186447971/${var.github_repo}@1475512452:ref:refs/heads/main",
+      "repo:${var.github_owner}@186447971/${var.github_repo}@1475512452:environment:production",
     ]
   }
 
