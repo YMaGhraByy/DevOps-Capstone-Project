@@ -16,3 +16,9 @@ crash.log
 .vscode/
 .idea/
 .env
+
+# Docker image archives
+*.tar
+
+# Temporary Docker test files
+Dockerfile.npm-test

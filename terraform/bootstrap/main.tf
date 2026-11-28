@@ -42,7 +42,7 @@ locals {
 # -----------------------------------------------------------------------------
 resource "aws_s3_bucket" "tf_state" {
   bucket        = "${var.project}-tfstate-${local.account_id}"
-  force_destroy = true # course convenience: allows clean teardown
+  force_destroy = false
 }
 
 resource "aws_s3_bucket_versioning" "tf_state" {
@@ -87,7 +87,6 @@ data "aws_iam_policy_document" "github_trust" {
   for_each = {
     terraform = [
       "repo:${local.repo}:ref:refs/heads/main",
-      "repo:${local.repo}:pull_request",
       "repo:${local.repo}:environment:infrastructure",
     ]
     deploy = [

@@ -77,6 +77,10 @@ module "eks" {
   cluster_name    = local.name
   cluster_version = var.kubernetes_version
 
+  # Disable CloudWatch control plane logging to reduce costs
+  cluster_enabled_log_types   = []
+  create_cloudwatch_log_group = false
+
   # Public API endpoint so GitHub-hosted runners and students can reach it.
   # Stretch goal: restrict with cluster_endpoint_public_access_cidrs.
   cluster_endpoint_public_access = true

@@ -100,11 +100,11 @@ jobs:
             echo "::error::Image must not run as root (set USER in the Dockerfile)"; exit 1
           fi
 
-      - name: Scan image with Trivy (fail on CRITICAL)
+      - name: Scan image with Trivy (fail on HIGH and CRITICAL)
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy:latest image \
-            --severity CRITICAL --ignore-unfixed --exit-code 1 --no-progress \
+            --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 --no-progress \
             "${{ steps.meta.outputs.image }}"
 
       - name: Push image
@@ -137,7 +137,10 @@ jobs:
           grep -n "image:" k8s/02-deployment.yaml
 
       - name: Apply manifests
-        run: kubectl apply -f k8s/
+        run: |
+          kubectl apply -f k8s/01-configmap.yaml -n task-api
+          kubectl apply -f k8s/02-deployment.yaml -n task-api
+          kubectl apply -f k8s/03-service.yaml -n task-api
 
       - name: Wait for rollout (auto-rollback on failure)
         run: |
